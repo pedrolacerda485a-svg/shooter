@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://bxphrkp22d3lr"]
+
+[ext_resource type="Script" uid="uid://duqw7tunv4sps" path="res://player.gd" id="1_evvns"]
+[ext_resource type="Texture2D" uid="uid://b1l0nevyjx432" path="res://assetpack/assetpack/Bonus (player ship)/sprite_player_spaceship_up_down.png" id="2_yq54j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7rhuj"]
+size = Vector2(158, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ap6j"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(0, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qn35j"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(350, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c340"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(700, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45nkh"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(1050, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysdx3"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(1400, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8pok"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(1750, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtw28"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(2100, 0, 350, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3cnmk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ap6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qn35j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c340")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45nkh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysdx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8pok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtw28")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_so80e"]
+size = Vector2(20, 684)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yq54j"]
+size = Vector2(22, 724)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_evvns"]
+size = Vector2(1220, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kxg5b"]
+size = Vector2(1199, 22.5)
+
+[node name="jogo" type="Node2D" unique_id=85177730]
+metadata/_edit_vertical_guides_ = [1050.0]
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1154266875]
+position = Vector2(0, 5)
+script = ExtResource("1_evvns")
+
+[node name="corpoplayer" type="CollisionShape2D" parent="player" unique_id=1392934477]
+position = Vector2(123.75, 274.75)
+shape = SubResource("RectangleShape2D_7rhuj")
+
+[node name="imagemplayer" type="AnimatedSprite2D" parent="player" unique_id=2046321048]
+position = Vector2(125.75001, 275.75)
+scale = Vector2(0.53, 0.54333335)
+sprite_frames = SubResource("SpriteFrames_3cnmk")
+
+[node name="paredes" type="StaticBody2D" parent="." unique_id=912169785]
+visible = false
+
+[node name="esq" type="CollisionShape2D" parent="paredes" unique_id=1491518060]
+position = Vector2(0, 332)
+shape = SubResource("RectangleShape2D_so80e")
+
+[node name="dir" type="CollisionShape2D" parent="paredes" unique_id=621934944]
+position = Vector2(1152, 331)
+shape = SubResource("RectangleShape2D_yq54j")
+
+[node name="teto" type="CollisionShape2D" parent="paredes" unique_id=1514572131]
+position = Vector2(600, 0)
+shape = SubResource("RectangleShape2D_evvns")
+
+[node name="chao" type="CollisionShape2D" parent="paredes" unique_id=1859761230]
+position = Vector2(584, 659.25)
+shape = SubResource("RectangleShape2D_kxg5b")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1836217485]
