@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://duqw7tunv4sps" path="res://player.gd" id="1_evvns"]
 [ext_resource type="Texture2D" uid="uid://b1l0nevyjx432" path="res://assetpack/assetpack/Bonus (player ship)/sprite_player_spaceship_up_down.png" id="2_yq54j"]
+[ext_resource type="Texture2D" uid="uid://celdrhbsgt1cj" path="res://assetpack/assetpack/parallax/skies/Sky_sky.png" id="3_8c340"]
+[ext_resource type="Script" uid="uid://bm7hx247pvtmv" path="res://parallax_background.gd" id="3_45nkh"]
+[ext_resource type="Texture2D" uid="uid://c8epwqmw3ybvv" path="res://assetpack/assetpack/parallax/skies/Sky_back_mountain.png" id="4_45nkh"]
+[ext_resource type="Texture2D" uid="uid://b8207tmpcmivk" path="res://assetpack/assetpack/parallax/skies/sky_front_mountain.png" id="5_ysdx3"]
+[ext_resource type="Texture2D" uid="uid://d1w3ederu70j1" path="res://assetpack/assetpack/parallax/skies/sky_cloud_floor_2.png" id="6_t8pok"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7rhuj"]
 size = Vector2(158, 68)
@@ -76,7 +81,8 @@ size = Vector2(1220, 20)
 size = Vector2(1199, 22.5)
 
 [node name="jogo" type="Node2D" unique_id=85177730]
-metadata/_edit_vertical_guides_ = [1050.0]
+metadata/_edit_vertical_guides_ = [4104.0, 3697.0, -836.0, 4104.0]
+metadata/_edit_horizontal_guides_ = [-429.0, -498.0, -512.0, -516.0, -512.0, -633.0]
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=1154266875]
 position = Vector2(0, 5)
@@ -90,9 +96,9 @@ shape = SubResource("RectangleShape2D_7rhuj")
 position = Vector2(125.75001, 275.75)
 scale = Vector2(0.53, 0.54333335)
 sprite_frames = SubResource("SpriteFrames_3cnmk")
+autoplay = "default"
 
 [node name="paredes" type="StaticBody2D" parent="." unique_id=912169785]
-visible = false
 
 [node name="esq" type="CollisionShape2D" parent="paredes" unique_id=1491518060]
 position = Vector2(0, 332)
@@ -111,3 +117,40 @@ position = Vector2(584, 659.25)
 shape = SubResource("RectangleShape2D_kxg5b")
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1836217485]
+script = ExtResource("3_45nkh")
+
+[node name="fundoceu" type="ParallaxLayer" parent="ParallaxBackground" unique_id=429823098]
+motion_scale = Vector2(0.05, 0.05)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/fundoceu" unique_id=58638859]
+position = Vector2(576, 501.99994)
+scale = Vector2(0.6063158, 1.0040001)
+texture = ExtResource("3_8c340")
+
+[node name="fundomontanha" type="ParallaxLayer" parent="ParallaxBackground" unique_id=623923781]
+motion_scale = Vector2(0.1, 0.1)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/fundomontanha" unique_id=83260685]
+position = Vector2(576, 324)
+scale = Vector2(0.6063158, 0.648)
+texture = ExtResource("4_45nkh")
+
+[node name="frentemontanha" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1050719193]
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/frentemontanha" unique_id=1037736]
+position = Vector2(575.99994, 324.5)
+scale = Vector2(0.6063159, 0.6489999)
+texture = ExtResource("5_ysdx3")
+
+[node name="frentenuvens" type="ParallaxLayer" parent="ParallaxBackground" unique_id=2019481031]
+motion_scale = Vector2(3, 3)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/frentenuvens" unique_id=1380591815]
+position = Vector2(576, 324.5)
+scale = Vector2(0.6063158, 0.64900005)
+texture = ExtResource("6_t8pok")
