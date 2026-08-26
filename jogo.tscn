@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c8epwqmw3ybvv" path="res://assetpack/assetpack/parallax/skies/Sky_back_mountain.png" id="4_45nkh"]
 [ext_resource type="Texture2D" uid="uid://b8207tmpcmivk" path="res://assetpack/assetpack/parallax/skies/sky_front_mountain.png" id="5_ysdx3"]
 [ext_resource type="Texture2D" uid="uid://d1w3ederu70j1" path="res://assetpack/assetpack/parallax/skies/sky_cloud_floor_2.png" id="6_t8pok"]
+[ext_resource type="Script" uid="uid://cngsr2mrowes6" path="res://geradorinimigos.gd" id="8_ysdx3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7rhuj"]
 size = Vector2(158, 68)
@@ -154,3 +155,12 @@ motion_mirroring = Vector2(1152, 0)
 position = Vector2(576, 324.5)
 scale = Vector2(0.6063158, 0.64900005)
 texture = ExtResource("6_t8pok")
+
+[node name="geradorinimigos" type="Node2D" parent="." unique_id=1738151561]
+script = ExtResource("8_ysdx3")
+
+[node name="Timer" type="Timer" parent="geradorinimigos" unique_id=123946111]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="geradorinimigos/Timer" to="geradorinimigos" method="_on_timer_timeout"]
